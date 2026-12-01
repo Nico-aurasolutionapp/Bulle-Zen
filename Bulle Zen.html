@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bulle Zen – Respiration 5/5</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#2b1b4a; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; font-family:'Baloo 2',system-ui,sans-serif; color:var(--ink); }
+  body {
+    background: linear-gradient(160deg, var(--c1,#ffd166), var(--c2,#ff9ecd));
+    transition: background 1s;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .app { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:20px 16px 24px; position:relative; }
+  h1 { margin:0; font-size:28px; font-weight:800; text-shadow:0 3px 0 rgba(255,255,255,.6); }
+  .sub { margin:0; font-size:15px; opacity:.75; }
+  .stage { position:relative; width:min(86vw,46vh); aspect-ratio:1; display:grid; place-items:center; }
+  .ring { position:absolute; inset:0; border-radius:50%; border:6px dashed rgba(255,255,255,.8); animation:spin 30s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg);} }
+  .rays { animation:spin 24s linear infinite; transform-origin:0 0; }
+  .halo { animation:glow 5s ease-in-out infinite; transform-origin:0 0; }
+  @keyframes glow { 50% { opacity:.55; } }
+  svg { width:100%; height:100%; overflow:visible; }
+  .label { font-size:44px; font-weight:800; text-align:center; line-height:1; text-shadow:0 3px 0 rgba(255,255,255,.7); min-height:70px; }
+  .label small { display:block; font-size:22px; font-weight:600; opacity:.8; margin-top:6px; }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center; }
+  button { font:inherit; font-weight:800; color:var(--ink); background:#fff; border:4px solid var(--ink); border-radius:22px; padding:8px 16px; box-shadow:0 5px 0 var(--ink); cursor:pointer; transition:transform .08s, box-shadow .08s; }
+  button:active { transform:translateY(4px); box-shadow:0 1px 0 var(--ink); }
+  button.on { background:#7cf0c2; }
+  .go { font-size:26px; padding:10px 34px; background:#ff6b6b; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.25); }
+  .go.stop { background:#4dabf7; }
+  .timer { font-size:16px; opacity:.8; min-height:22px; }
+  .stars span { position:absolute; font-size:28px; animation:float 6s ease-in-out infinite; opacity:.9; }
+  @keyframes float { 50% { transform:translateY(-16px) rotate(12deg);} }
+</style>
+</head>
+<body>
+<div class="app">
+  <div style="text-align:center">
+    <h1>Bulle Zen ☀️</h1>
+    <p class="sub">Cohérence cardiaque · 5 s / 5 s</p>
+  </div>
+
+  <div class="stage">
+    <svg viewBox="0 0 300 300">
+      <defs>
+        <radialGradient id="glow"><stop offset=".45" stop-color="#fff6a8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6a8" stop-opacity="0"/></radialGradient>
+        <radialGradient id="head" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffe95e"/><stop offset=".6" stop-color="#ffc21f"/><stop offset="1" stop-color="#ff9f1c"/></radialGradient>
+        <linearGradient id="limb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc936"/><stop offset="1" stop-color="#ffa51f"/></linearGradient>
+        <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d7d84"/><stop offset="1" stop-color="#4a4a50"/></linearGradient>
+        <linearGradient id="bam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fc43f"/><stop offset=".5" stop-color="#b6e05a"/><stop offset="1" stop-color="#7aae34"/></linearGradient>
+      </defs>
+      <circle id="halo" cx="150" cy="130" r="135" fill="url(#glow)"/>
+      <!-- bambou -->
+      <rect x="10" y="-10" width="13" height="240" rx="6" fill="url(#bam)"/><rect x="28" y="-10" width="11" height="240" rx="5" fill="url(#bam)"/>
+      <g stroke="#6a9a2c" stroke-width="2"><path d="M10 60h13M10 130h13M10 190h13M28 40h11M28 110h11M28 175h11"/></g>
+      <ellipse cx="44" cy="40" rx="26" ry="6" fill="#7bc043" transform="rotate(-25 44 40)"/><ellipse cx="46" cy="70" rx="26" ry="6" fill="#7bc043" transform="rotate(20 46 70)"/><ellipse cx="8" cy="90" rx="26" ry="6" fill="#7bc043" transform="rotate(-30 8 90)"/><ellipse cx="44" cy="110" rx="26" ry="6" fill="#7bc043" transform="rotate(25 44 110)"/><ellipse cx="10" cy="130" rx="26" ry="6" fill="#7bc043" transform="rotate(-20 10 130)"/>
+      <!-- pierres -->
+      <ellipse cx="32" cy="238" rx="32" ry="13" fill="url(#stone)"/><ellipse cx="33" cy="222" rx="26" ry="11" fill="url(#stone)"/><ellipse cx="32" cy="208" rx="19" ry="9" fill="url(#stone)"/>
+      <ellipse cx="150" cy="256" rx="122" ry="30" fill="url(#stone)"/><ellipse cx="140" cy="244" rx="90" ry="8" fill="#fff" fill-opacity=".12"/>
+      <!-- lotus -->
+      <ellipse cx="240" cy="270" rx="38" ry="8" fill="#7bc043"/>
+      <ellipse cx="255" cy="238" rx="9" ry="20" fill="#ffc2d9" stroke="#ff9cc0" stroke-width="1.5" transform="rotate(-70 255 252)"/><ellipse cx="255" cy="238" rx="9" ry="20" fill="#ffc2d9" stroke="#ff9cc0" stroke-width="1.5" transform="rotate(-45 255 252)"/><ellipse cx="255" cy="238" rx="9" ry="20" fill="#ffc2d9" stroke="#ff9cc0" stroke-width="1.5" transform="rotate(-20 255 252)"/><ellipse cx="255" cy="238" rx="9" ry="20" fill="#ffc2d9" stroke="#ff9cc0" stroke-width="1.5" transform="rotate(20 255 252)"/><ellipse cx="255" cy="238" rx="9" ry="20" fill="#ffc2d9" stroke="#ff9cc0" stroke-width="1.5" transform="rotate(45 255 252)"/><ellipse cx="255" cy="238" rx="9" ry="20" fill="#ffc2d9" stroke="#ff9cc0" stroke-width="1.5" transform="rotate(70 255 252)"/>
+      <ellipse cx="255" cy="250" rx="7" ry="5" fill="#ffd84d"/>
+      <!-- personnage -->
+      <g id="char">
+        <path d="M122 196 Q96 196 70 186" fill="none" stroke="url(#limb)" stroke-width="15" stroke-linecap="round"/>
+        <path d="M178 196 Q204 196 230 186" fill="none" stroke="url(#limb)" stroke-width="15" stroke-linecap="round"/>
+        <g fill="url(#limb)"><circle cx="62" cy="178" r="14"/><circle cx="238" cy="178" r="14"/></g>
+        <g fill="#d98a10"><ellipse cx="60" cy="176" rx="4.5" ry="5"/><ellipse cx="240" cy="176" rx="4.5" ry="5"/></g>
+        <ellipse cx="150" cy="205" rx="30" ry="28" fill="url(#limb)"/>
+        <ellipse cx="112" cy="232" rx="46" ry="23" fill="url(#limb)"/>
+        <ellipse cx="190" cy="232" rx="46" ry="23" fill="url(#limb)"/>
+        <circle cx="150" cy="120" r="72" fill="url(#head)"/>
+        <ellipse cx="118" cy="72" rx="24" ry="11" fill="#fff" fill-opacity=".45" transform="rotate(-30 118 72)"/>
+        <ellipse cx="102" cy="132" rx="13" ry="8" fill="#ff8a3c" fill-opacity=".35"/><ellipse cx="198" cy="132" rx="13" ry="8" fill="#ff8a3c" fill-opacity=".35"/>
+        <g id="brows" fill="none" stroke="#4a2a0a" stroke-width="4.5" stroke-linecap="round"><path d="M110 84 Q126 72 144 78"/><path d="M156 78 Q174 72 190 84"/></g>
+        <g fill="none" stroke="#3a2208" stroke-width="6.5" stroke-linecap="round"><path d="M108 106 Q126 122 144 106"/><path d="M156 106 Q174 122 192 106"/></g>
+        <path id="mouth" d="M120 140 Q150 152 180 140 Q150 152 120 140 Z" fill="#6b1d1d" stroke="#3a2208" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <div>
+    <div class="label" id="label">Prêt ?<small>Appuie sur Start</small></div>
+    <div class="timer" id="timer" style="text-align:center"></div>
+  </div>
+
+  <div class="controls">
+    <button class="go" id="go">Start</button>
+    <button id="snd" class="on">🔊 Son</button>
+    <button id="dur">5 min</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var IN=5, OUT=5, CYCLE=IN+OUT;
+  var palettes=[['#8fe3ff','#c9f7a5','#000'],['#ffe27a','#ff9ecd','#000'],['#9be7ff','#ffd6a5','#000'],['#b8f2b0','#ffe27a','#000']];
+  var pi=0, running=false, t0=0, total=300, soundOn=true, lastPhase='', lastCycle=-1;
+  var $=function(id){return document.getElementById(id)};
+  var chr=$('char'), halo=$('halo'), brows=$('brows'), mouth=$('mouth'), label=$('label'), timer=$('timer');
+  
+  var durs=[1,3,5,10], di=2;
+
+  function setPalette(i){
+    var p=palettes[i%palettes.length];
+    document.body.style.setProperty('--c1',p[0]);
+    document.body.style.setProperty('--c2',p[1]);
+  }
+  setPalette(0);
+
+  /* ---------- Son ---------- */
+  var ctx=null, master, lp;
+  function audioInit(){
+    if(ctx) return;
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    ctx=new AC();
+    master=ctx.createGain(); master.gain.value=.5;
+    lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1800; lp.Q.value=.3;
+    lp.connect(master); master.connect(ctx.destination);
+  }
+  // Bol tibétain propre : peu de partiels, aigus coupés, extinction totale (pas de souffle)
+  function bowl(f,dur){
+    var n=ctx.currentTime, parts=[[1,1,dur],[2.76,.3,dur*.55],[5.4,.06,dur*.25]];
+    parts.forEach(function(p){
+      [0,1.5].forEach(function(det,k){
+        var o=ctx.createOscillator(), g=ctx.createGain();
+        o.type='sine'; o.frequency.value=f*p[0]+det;
+        var v=p[1]*(k?.55:1)*.3, end=n+p[2];
+        g.gain.setValueAtTime(0,n);
+        g.gain.linearRampToValueAtTime(v,n+.04);
+        g.gain.setTargetAtTime(0,n+.05,p[2]/5);
+        g.gain.setValueAtTime(0,end);
+        o.connect(g); g.connect(lp); o.start(n); o.stop(end+.05);
+      });
+    });
+  }
+  function cue(inhale){
+    if(!ctx||!soundOn) return;
+    bowl(inhale?294:220, 5.5);
+  }
+  function silence(){ if(ctx){ var n=ctx.currentTime; master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value,n); master.gain.linearRampToValueAtTime(0,n+.3); master.gain.setValueAtTime(.5,n+.4);} }
+
+  /* ---------- Animation ---------- */
+  function ease(x){ return .5-.5*Math.cos(Math.PI*x); }
+  function draw(s){
+    var k=1+.04*s, h=26*s; // bouche : fermée (sourire) -> ouverte
+    chr.setAttribute('transform','translate(150 250) scale('+k.toFixed(3)+') translate(-150 -250)');
+    mouth.setAttribute('d','M120 140 Q150 152 180 140 Q150 '+(152+h).toFixed(1)+' 120 140 Z');
+    brows.setAttribute('transform','translate(0 '+(-4*s).toFixed(1)+')');
+    halo.setAttribute('opacity',(.45+.55*s).toFixed(2));
+    halo.setAttribute('transform','translate(150 130) scale('+(.85+.25*s).toFixed(3)+') translate(-150 -130)');
+  }
+  draw(0);
+
+  function frame(now){
+    if(!running) return;
+    var el=(now-t0)/1000;
+    if(el>=total){ finish(); return; }
+    var c=Math.floor(el/CYCLE), ph=el%CYCLE, inhale=ph<IN;
+    var s=inhale? ease(ph/IN) : 1-ease((ph-IN)/OUT);
+    draw(s,inhale);
+    var key=c+(inhale?'i':'o');
+    if(key!==lastPhase){
+      lastPhase=key; cue(inhale);
+      if(navigator.vibrate){ try{navigator.vibrate(30)}catch(e){} }
+      if(c!==lastCycle){ lastCycle=c; setPalette(c); }
+    }
+    var left=inhale? IN-ph : CYCLE-ph;
+    label.innerHTML=(inhale?'Inspire 🌬️':'Expire 💨')+'<small>'+Math.ceil(left)+'</small>';
+    var r=Math.ceil(total-el); timer.textContent='Reste '+Math.floor(r/60)+':'+('0'+(r%60)).slice(-2);
+    requestAnimationFrame(frame);
+  }
+  function start(){
+    audioInit(); if(ctx&&ctx.state==='suspended') ctx.resume();
+    total=durs[di]*60; running=true; t0=performance.now(); lastPhase=''; lastCycle=-1;
+    $('go').textContent='Stop'; $('go').classList.add('stop');
+    requestAnimationFrame(frame);
+  }
+  function stop(){
+    running=false; silence(); draw(0);
+    $('go').textContent='Start'; $('go').classList.remove('stop');
+  }
+  function finish(){
+    stop(); label.innerHTML='Bravo ! 🎉<small>Séance terminée</small>'; timer.textContent='';
+  }
+  $('go').onclick=function(){ if(running){ stop(); label.innerHTML='Prêt ?<small>Appuie sur Start</small>'; timer.textContent=''; } else start(); };
+  $('snd').onclick=function(){ soundOn=!soundOn; this.classList.toggle('on',soundOn); this.textContent=soundOn?'🔊 Son':'🔇 Son'; if(!soundOn) silence(); };
+  $('dur').onclick=function(){ if(running) return; di=(di+1)%durs.length; this.textContent=durs[di]+' min'; };
+})();
+</script>
+</body>
+</html>
